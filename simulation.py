@@ -99,7 +99,7 @@ def write_csv(path, rows):
 def plot(summary):
     n = [s['group_size'] for s in summary]
     mean = [s['mean_accuracy'] for s in summary]
-    sd = [s['sd'] for s in summary]
+    ci = [s['ci95'] for s in summary]
     expected = [s['expected_accuracy'] for s in summary]
     match_acc = 0.56                       # individual probability matching accuracy (fixed)
     max_acc = P                            # maximization
@@ -118,19 +118,18 @@ def plot(summary):
             ha='right', va='top', color=ink2, fontsize=9)
 
     ax.plot(n, expected, color=ink, lw=1.5, zorder=2, label='Expected')
-    ax.errorbar(n, mean, yerr=sd, fmt='o', ms=5, color=blue, ecolor=blue,
+    ax.errorbar(n, mean, yerr=ci, fmt='o', ms=5, color=blue, ecolor=blue,
                 elinewidth=1, capsize=0, mec='white', mew=1, zorder=3,
                 label=f'Simulation')
 
     ax.set_xlabel('Group size (N)')
     ax.set_ylabel('Group accuracy')
     ax.set_xlim(0, max(n) + 2)
-    ax.set_ylim(0.495, None)
     ax.grid(axis='y', color='#e6e6e6', lw=0.8)
     ax.set_axisbelow(True)
     for side in ('top', 'right'):
         ax.spines[side].set_visible(False)
-    ax.legend(frameon=False, loc='lower right', fontsize=9)
+    ax.legend(frameon=False, loc='lower right', bbox_to_anchor=(1, 0.12), fontsize=9)
 
     fig.tight_layout()
     fig.savefig(FIGURE + '.png', dpi=300)
